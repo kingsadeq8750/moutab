@@ -1,0 +1,68 @@
+# آرایش بهداشتی — robots.txt
+# دامنه: https://moutab.ir
+
+User-agent: *
+Allow: /
+
+# --- منابع استاتیک ---
+Allow: /assets/css/
+Allow: /assets/js/
+Allow: /assets/svg/
+Allow: /assets/vendor/
+Allow: /assets/images/
+
+# --- صفحات مهم که باید ایندکس بشن (اولویت بالا) ---
+Allow: /$
+Allow: /index.php$
+Allow: /products.php
+Allow: /product.php
+Allow: /brands.php
+Allow: /blog.php
+Allow: /blog-post.php
+Allow: /about.php
+Allow: /contact.php
+Allow: /faq.php
+Allow: /terms.php
+Allow: /privacy.php
+Allow: /return-policy.php
+
+# --- صفحات حساس (امنیت) ---
+Disallow: /admin/
+Disallow: /config/
+Disallow: /helpers/
+Disallow: /api/
+Disallow: /auth/
+Disallow: /cart.php
+Disallow: /checkout.php
+Disallow: /cart-action.php
+Disallow: /search.php
+Disallow: /404.php
+Disallow: /track-order.php
+
+# --- جلوگیری از ایندکس پارامترهای بی‌ارزش ---
+# (فقط پارامترهای فیلتر و صفحه‌بندی که duplicate content می‌سازن)
+Disallow: /*?sort=
+Disallow: /*?page=
+Disallow: /*?min=
+Disallow: /*?max=
+Disallow: /*?stock=
+Disallow: /*?sale=
+Disallow: /*&sort=
+Disallow: /*&page=
+
+# --- فایل‌های غیرضروری ---
+Disallow: /README.md
+Disallow: /*.md$
+Disallow: /*.log$
+Disallow: /*.sql$
+Disallow: /*.bak$
+Disallow: /*.zip$
+Disallow: /.htaccess
+Disallow: /composer.*
+Disallow: /package.json
+
+# --- Crawl-delay برای ربات‌های محترم ---
+Crawl-delay: 1
+
+# --- نقشه سایت ---
+Sitemap: https://moutab.ir/sitemap.xml

@@ -1,0 +1,51 @@
+@font-face{font-family:VazirLocal;src:local("Vazirmatn"),local("Vazir");font-display:swap}
+:root{--bg:#fff;--text:#201a20;--muted:#756d76;--card:#fff;--line:#eee7ec;--brand:#b32a65;--brand2:#e879a8;--soft:#fff2f7;--dark:#241e25;--shadow:0 18px 50px rgba(55,22,43,.09)}
+[data-theme=dark]{--bg:#121014;--text:#f8f4f7;--muted:#b7afb8;--card:#1b181d;--line:#302a31;--soft:#271a22;--shadow:0 18px 50px rgba(0,0,0,.3)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:VazirLocal,Tahoma,Arial,sans-serif;line-height:1.85}.container{width:min(1180px,92%);margin:auto}a{text-decoration:none;color:inherit}.skip{position:absolute;right:-9999px}
+
+
+/* ═══ Skip Link (Accessibility) ═══ */
+.skip-link,
+.skip {
+  position: absolute;
+  right: -9999px;
+  top: -9999px;
+  z-index: 9999;
+  padding: 10px 18px;
+  background: var(--brand, #b32a65);
+  color: #fff;
+  font-size: .9rem;
+  font-weight: 700;
+  border-radius: 0 0 10px 10px;
+  text-decoration: none;
+  transition: none;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible,
+.skip:focus {
+  right: 20px;
+  top: 0;
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+button,input{font:inherit}
+/* ============ ALIAS VARIABLES (سازگاری با هدر جدید) ============ */
+:root {
+    --surface-color: var(--card);
+    --text-color: var(--text);
+    --border-color: var(--line);
+    --hover-bg: var(--soft);
+    --muted-color: var(--muted);
+    --accent-color: var(--brand);
+}
+
+html[data-theme="dark"] {
+    --surface-color: var(--card);
+    --text-color: var(--text);
+    --border-color: var(--line);
+    --hover-bg: #222;
+    --muted-color: var(--muted);
+    --accent-color: #ff4771;
+}

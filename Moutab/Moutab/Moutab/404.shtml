@@ -1,0 +1,38 @@
+<?php
+http_response_code(404);
+require_once __DIR__ . '/config/init.php';
+?>
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>صفحه یافت نشد | آرایشی</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/header.css">
+    <link rel="stylesheet" href="/assets/css/footer.css">
+</head>
+<body>
+<?php include __DIR__ . '/components/header.php'; ?>
+
+<main style="padding:80px 20px;text-align:center;min-height:60vh">
+    <div style="font-size:120px;font-weight:900;color:#b32a65;line-height:1">404</div>
+    <h1 style="margin:20px 0">صفحه‌ای که دنبالش بودید پیدا نشد</h1>
+    <p style="color:#888;max-width:500px;margin:0 auto 30px">
+        ممکن است آدرس اشتباه باشد، یا این صفحه حذف شده باشد.
+    </p>
+    <a href="/" style="display:inline-block;background:#b32a65;color:#fff;padding:14px 40px;border-radius:12px;text-decoration:none;font-weight:700">
+        بازگشت به صفحه اصلی
+    </a>
+    <div style="margin-top:30px">
+        <a href="/products.php" style="color:#b32a65;text-decoration:none">
+            یا مشاهده همه محصولات →
+        </a>
+    </div>
+</main>
+
+<?php include __DIR__ . '/components/footer.php'; ?>
+<script src="/assets/js/header.js" defer></script>
+</body>
+</html>

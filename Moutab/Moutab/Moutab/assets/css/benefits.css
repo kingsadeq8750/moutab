@@ -1,0 +1,1 @@
+.benefits{background:var(--dark);color:#fff;padding:28px 0}.benefit-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.benefit-grid>div{font-size:1.1rem}.benefit-grid>div:first-letter{color:#ef8fb5}.benefit-grid small{display:block;color:#bdb4bc;font-size:.78rem;margin-top:2px}

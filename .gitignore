@@ -1,0 +1,9 @@
+Moutab.zip
+Moutab/Moutab/Moutab/Admin/config.php
+Moutab/Moutab/Moutab/config/database.php
+Moutab/Moutab/Moutab/config/payment.php
+Moutab/Moutab/Moutab/config/sms.php
+Moutab/Moutab/Moutab/config/init.php
+Moutab/Moutab/Moutab/logs/*.log
+.env
+.env.*

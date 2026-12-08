@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff2f7"/>
+      <stop offset="1" stop-color="#fbe6ef"/>
+    </linearGradient>
+    <linearGradient id="markGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b32a65"/>
+      <stop offset="1" stop-color="#e879a8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bgGrad)"/>
+  <circle cx="200" cy="315" r="120" fill="url(#markGrad)"/>
+  <path d="M200 215 C160 265 160 365 200 415 C240 365 240 265 200 215 Z" fill="#ffffff" opacity="0.9"/>
+  <text x="380" y="290" font-family="Vazirmatn, Tahoma, Arial, sans-serif" font-size="72" font-weight="900" fill="#b32a65">آرایش بهداشتی</text>
+  <text x="380" y="370" font-family="Vazirmatn, Tahoma, Arial, sans-serif" font-size="34" font-weight="600" fill="#756d76">فروشگاه تخصصی محصولات آرایشی و مراقبت پوست و مو</text>
+</svg>

@@ -1,0 +1,1 @@
+<section class="benefits" aria-label="مزایای فروشگاه"><div class="container benefit-grid"><div>✓ <b>اصالت و کیفیت</b><small>اطلاعات شفاف محصول</small></div><div>✓ <b>ارسال مطمئن</b><small>پیگیری آسان سفارش</small></div><div>✓ <b>مشاوره خرید</b><small>انتخاب متناسب با نیاز</small></div><div>✓ <b>پشتیبانی</b><small>همراه شما در خرید</small></div></div></section>

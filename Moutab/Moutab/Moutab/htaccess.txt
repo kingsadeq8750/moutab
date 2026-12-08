@@ -1,0 +1,125 @@
+# =========================================================
+#  آرایشی — Hosting Config
+# =========================================================
+
+# ---------- Default index ----------
+DirectoryIndex index.php index.html
+
+# ---------- Charset ----------
+AddDefaultCharset UTF-8
+AddType image/svg+xml .svg
+AddType application/manifest+json .webmanifest
+
+# ---------- Disable directory listing ----------
+Options -Indexes
+
+# =========================================================
+#  🔧 REWRITE ENGINE (جدید)
+# =========================================================
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # ---------- HTTPS اجباری ----------
+    RewriteCond %{HTTPS} off
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https
+    RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # ---------- حذف www ----------
+    RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+    RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+
+    # ---------- sitemap.xml → sitemap.php (داینامیک) ----------
+    RewriteRule ^sitemap\.xml$ /sitemap.php [L]
+
+    # ---------- robots.txt (اگر خواستی داینامیک بشه) ----------
+    # RewriteRule ^robots\.txt$ /robots.php [L]
+</IfModule>
+
+# =========================================================
+#  SECURITY HEADERS
+# =========================================================
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+    Header always set X-XSS-Protection "1; mode=block"
+
+    # ---------- جلوگیری از MIME sniff روی sitemap ----------
+    <FilesMatch "sitemap\.php$">
+        Header set Content-Type "application/xml; charset=utf-8"
+    </FilesMatch>
+</IfModule>
+
+# ---------- Block sensitive files ----------
+<FilesMatch "\.(md|log|ini|yml|yaml|lock|bak|env|sql)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<FilesMatch "^(README\.md|composer\.(json|lock)|\.gitignore)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<Files ".htaccess">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</Files>
+
+# ---------- محافظت از پوشه‌های حساس (جدید) ----------
+RedirectMatch 403 ^/config/.*$
+RedirectMatch 403 ^/helpers/.*$
+
+# =========================================================
+#  PERFORMANCE — Compression
+# =========================================================
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml
+    AddOutputFilterByType DEFLATE application/javascript application/x-javascript
+    AddOutputFilterByType DEFLATE application/json application/xml
+    AddOutputFilterByType DEFLATE image/svg+xml application/manifest+json
+    AddOutputFilterByType DEFLATE font/woff2 font/woff font/ttf
+</IfModule>
+
+# =========================================================
+#  PERFORMANCE — Cache Expires
+# =========================================================
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresDefault                              "access plus 1 month"
+    ExpiresByType text/html                     "access plus 1 hour"
+    ExpiresByType text/css                      "access plus 1 year"
+    ExpiresByType application/javascript        "access plus 1 year"
+    ExpiresByType image/svg+xml                 "access plus 1 year"
+    ExpiresByType image/png                     "access plus 1 year"
+    ExpiresByType image/jpeg                    "access plus 1 year"
+    ExpiresByType image/webp                    "access plus 1 year"
+    ExpiresByType image/x-icon                  "access plus 1 year"
+    ExpiresByType font/woff2                    "access plus 1 year"
+    ExpiresByType font/woff                     "access plus 1 year"
+    ExpiresByType application/manifest+json     "access plus 1 week"
+    ExpiresByType application/xml               "access plus 1 day"
+</IfModule>
+
+# =========================================================
+#  ERROR PAGES
+# =========================================================
+ErrorDocument 404 /404.php
+ErrorDocument 403 /404.php

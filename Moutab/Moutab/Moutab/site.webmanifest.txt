@@ -1,0 +1,21 @@
+{
+  "name": "آرایشی بهداشتی",
+  "short_name": "آرایشی",
+  "description": "فروشگاه تخصصی محصولات آرایشی، مراقبت پوست و مو و بهداشت شخصی",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#ffffff",
+  "theme_color": "#b32a65",
+  "lang": "fa-IR",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "assets/svg/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
